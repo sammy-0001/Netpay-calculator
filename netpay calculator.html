@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Net Pay calculator</title>
+   
+</head>
+
+<body>
+<h1>Payroll</h1>
+  <h1>NET PAY CALCULATOR</h1>
+         <p>Enter you gross salary to calculate your net pay</p>
+
+
+    <style>
+        h2 {color: blue;}
+        body {
+            background-color:rgb(141, 163, 184);
+        }
+
+        p {
+            font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+        }
+
+        h1 {
+            color:black;
+        }
+
+        h4 {
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            font-weight: bolder;
+            font-size: x-large
+        }
+
+        #calc1 {
+            background-color:rgb(30, 148, 161);
+            text-align: left;
+            display: inline-block;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: larger;
+            position: absolute;
+        }
+.container{
+
+box-shadow:2px 2px 5px 5px rgb(13, 74, 204);
+    background-color:rgb(95, 147, 202);
+}
+
+
+    </style>
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+    </style>
+
+    <div class="container">
+      
+        <form id="payrollform">
+            
+
+                <label for="basicSalary">BasicSalary:</label>
+                <input type="number" id="basicSalary" placeholder="100000">
+        
+
+        
+                <label for="benefits">benefits:</label>
+                <input type="number" id="benefits" placeholder="1000000">
+
+            <button id="calc1" type="button">Calculate</button>
+           
+        
+
+
+        <div id="results">
+
+            <h3>Payroll Summary</h3>
+            <table id="results table" border="1">
+
+                <tbody>
+                    <tr>
+                        <th>Gross Salary:</th>
+                        <td id="grossSalary">Kes</td>
+                    </tr>
+                    <tr>
+                        <th>PAYE Tax:</th>
+                        <td id="tax">Kes</td>
+                    </tr>
+                    <tr>
+                        <th>SHIF :</th>
+                        <td id="SHIF">Kes</td>
+                    </tr>
+                    <tr>
+                        <th>NSSF :</th>
+                        <td id="nssf">Kes</td>
+                    </tr>
+                    <tr>
+                        <th>AHL :</th>
+                        <td id="AHL">Kes</td>
+                    </tr>
+                    <tr>
+                        <th>Total Deductions:</th>
+                        <td id="totalDeductions">Kes</td>
+                    </tr>
+                    <tr>
+                        <th>Net Salary:</th>
+                        <td id="netSalary">Kes</td>
+                    </tr>
+
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+
+
+ 
+
+
+
+    <script>
+document.getElementById("calc1").addEventListener("click", calculatePayroll);
+
+
+
+function calculatePayroll() {
+  const basicSalary = parseFloat(document.getElementById("basicSalary").value);
+  const benefits = parseFloat(document.getElementById("benefits").value) || 0;
+  if (basicSalary <= 0) {
+    alert("Please enter a valid basic salary.");
+    return;
+  }
+
+
+  
+  const grossSalary = basicSalary + benefits;
+
+
+
+  const taxable_Income = grossSalary - benefits;
+  let tax = 0
+  if (taxable_Income <= 24000) {
+    tax = taxable_Income * 0.10
+  }
+
+  else if (taxable_Income <= 32333) {
+    tax = (24000 * 0.10) + ((taxable_Income - 24000) * 0.25)
+  }
+
+  else if (taxable_Income <= 500000) {
+    tax = (24000 * 0.10) + (8333 * 0.25) + ((taxable_Income - 32333) * 0.30)
+  }
+
+  else if (taxable_Income <= 800000) { tax = (24000 * 0.10) + (8333 * 0.25) + (467667 * 0.30) + ((taxable_Income - 500000) * 0.325) }
+
+  else
+    tax = (24000 * 0.10) + (8333 * 0.25) + (467667 * 0.30) + (300000 * 0.325) + ((taxable_Income - 800000) * 0.35)
+
+
+
+
+
+  const nssf = Math.max(grossSalary * 0.06, 2160);
+  const SHIF = Math.min(grossSalary * 0.0275, 300)
+  const AHL = (grossSalary * 0.015)
+
+
+
+  const totalDeductions = nssf + SHIF + AHL + tax
+  const netSalary = grossSalary - totalDeductions;
+
+
+  document.getElementById("grossSalary").textContent = `KES ${grossSalary}`;
+  document.getElementById("tax").textContent = `KES ${tax}`;
+  document.getElementById("AHL").textContent = `KES ${AHL}`;
+  document.getElementById("SHIF").textContent = `KES ${SHIF}`;
+  document.getElementById("nssf").textContent = `KES ${nssf}`;
+  document.getElementById("totalDeductions").textContent = `KES ${totalDeductions}`;
+  document.getElementById("netSalary").textContent = `KES ${netSalary}`;
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    </script>
+
+</body>
+
+</html>
